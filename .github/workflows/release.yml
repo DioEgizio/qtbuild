@@ -28,11 +28,8 @@ jobs:
               run: |
                 tag_name=$(echo ${{ github.ref }} | grep -oE "[^/]+$")
                 for f in *.tar.zst; do
-                  # strip the version (last "-<version>.tar.zst" component) and use the tag instead
                   name="${f%.tar.zst}"
-                  prefix="${name%-*}"
-                  new="${prefix}-${tag_name}.tar.zst"
-                  if [ "$f" != "$new" ]; then mv "$f" "$new"; fi
+                  mv "$f" "${name}-${tag_name}.tar.zst"
                 done
                 for f in *.tar.zst; do sha256sum "$f" > "$f.sha256"; done
 

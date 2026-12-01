@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 DioEgizio
+#
+# SPDX-License-Identifier: BSD-2-Clause
+
+/qt-everywhere-src-*/
+/qt-everywhere-src-*.tar.xz
+/openssl/
+/openssl-*/
+/openssl-*.tar.gz
+/qt/
